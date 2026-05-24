@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linden Hills Farmers' Market | Minneapolis, MN</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --plum: #5b3a6e;
+    --plum-light: #8b5fa6;
+    --sage: #6a8f5a;
+    --sage-light: #8fba7a;
+    --gold: #d4a847;
+    --cream: #f9f6f0;
+    --white: #ffffff;
+    --text: #2b2b2b;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'DM Sans', sans-serif; color: var(--text); background: var(--cream); }
+  h1,h2,h3 { font-family: 'DM Serif Display', serif; }
+
+  /* HEADER */
+  header {
+    background: var(--plum);
+    padding: 0 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 70px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,.3);
+  }
+  .logo { color: var(--white); font-family: 'DM Serif Display', serif; font-size: 1.25rem; }
+  .logo sub { font-size: .7rem; color: var(--sage-light); font-family: 'DM Sans', sans-serif; display: block; margin-top: -2px; letter-spacing: .3px; }
+  nav a {
+    color: rgba(255,255,255,.85);
+    text-decoration: none;
+    margin-left: 26px;
+    font-size: .86rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    transition: color .2s;
+  }
+  nav a:hover { color: var(--sage-light); }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(150deg, var(--plum) 0%, #7a4e94 55%, var(--plum-light) 100%);
+    color: var(--white);
+    padding: 90px 5% 80px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 30% 70%, rgba(255,255,255,.05) 0%, transparent 55%);
+  }
+  .award-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--gold);
+    color: #1a1a1a;
+    padding: 6px 18px;
+    border-radius: 30px;
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    position: relative;
+  }
+  .hero h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1.1; margin-bottom: 18px; position: relative; }
+  .hero h1 em { color: var(--sage-light); font-style: normal; }
+  .hero p { font-size: 1.1rem; opacity: .9; max-width: 530px; margin: 0 auto 38px; line-height: 1.75; position: relative; }
+  .btn {
+    display: inline-block;
+    padding: 14px 30px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: .92rem;
+    text-decoration: none;
+    transition: transform .15s, box-shadow .15s;
+    letter-spacing: .3px;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,.25); }
+  .btn-sage { background: var(--sage); color: var(--white); }
+  .btn-gold { background: var(--gold); color: #1a1a1a; }
+  .btn-outline { background: transparent; color: var(--white); border: 2px solid rgba(255,255,255,.65); }
+  .hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; position: relative; }
+
+  /* HOURS BANNER */
+  .hours-banner {
+    background: var(--sage);
+    color: var(--white);
+    text-align: center;
+    padding: 13px 5%;
+    font-size: .9rem;
+    font-weight: 600;
+    letter-spacing: .3px;
+  }
+
+  /* ABOUT */
+  .about { background: var(--white); padding: 70px 5%; }
+  .section-tag { font-size: .76rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--sage); display: block; margin-bottom: 10px; }
+  .about h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); color: var(--plum); margin-bottom: 16px; }
+  .about-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+  .about p { line-height: 1.75; color: #4a4a4a; margin-bottom: 14px; }
+  .award-block {
+    background: var(--cream);
+    border-radius: 14px;
+    padding: 36px 30px;
+    border-left: 5px solid var(--gold);
+  }
+  .award-block h3 { font-family: 'DM Serif Display', serif; font-size: 1.15rem; color: var(--plum); margin-bottom: 14px; }
+  .award-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+    padding: 12px 14px;
+    background: var(--white);
+    border-radius: 8px;
+    font-size: .9rem;
+  }
+  .award-item .medal { font-size: 1.6rem; flex-shrink: 0; }
+  .award-item .award-text strong { display: block; color: var(--plum); font-size: .92rem; }
+  .award-item .award-text span { font-size: .82rem; color: #666; }
+  .rating-card {
+    background: linear-gradient(135deg, var(--plum) 0%, var(--plum-light) 100%);
+    border-radius: 14px;
+    padding: 30px 26px;
+    color: var(--white);
+    text-align: center;
+    margin-top: 20px;
+  }
+  .rating-card .big { font-family: 'DM Serif Display', serif; font-size: 3rem; color: var(--gold); line-height: 1; }
+  .rating-card .lbl { font-size: .85rem; opacity: .85; margin-top: 4px; margin-bottom: 14px; display: block; }
+  .rating-card .reviews { font-size: .88rem; opacity: .8; }
+
+  /* WHAT YOU'LL FIND */
+  .find { background: var(--cream); padding: 70px 5%; }
+  .find h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); color: var(--plum); margin-bottom: 14px; }
+  .find > p { line-height: 1.75; color: #555; max-width: 640px; margin-bottom: 44px; }
+  .find-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 24px; }
+  .find-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 28px 22px;
+    text-align: center;
+    border-top: 4px solid var(--sage-light);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .find-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,.09); }
+  .find-card .icon { font-size: 2.2rem; margin-bottom: 12px; }
+  .find-card h3 { font-family: 'DM Serif Display', serif; font-size: 1.05rem; color: var(--plum); margin-bottom: 6px; }
+  .find-card p { font-size: .85rem; line-height: 1.6; color: #5a5a5a; }
+
+  /* SCHEDULE */
+  .schedule { background: var(--white); padding: 70px 5%; }
+  .schedule h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); color: var(--plum); margin-bottom: 30px; }
+  .sched-card {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    max-width: 800px;
+  }
+  .sched-item {
+    background: var(--cream);
+    border-radius: 10px;
+    padding: 22px 20px;
+    border-left: 4px solid var(--plum-light);
+  }
+  .sched-item h3 { font-family: 'DM Serif Display', serif; font-size: 1rem; color: var(--plum); margin-bottom: 6px; }
+  .sched-item p { font-size: .87rem; color: #555; line-height: 1.5; }
+  .sched-item .rain { font-size: .8rem; color: var(--sage); font-weight: 600; margin-top: 6px; }
+
+  /* CTA */
+  .cta {
+    background: linear-gradient(135deg, var(--plum) 0%, #3d2450 100%);
+    color: var(--white);
+    text-align: center;
+    padding: 80px 5%;
+  }
+  .cta h2 { font-size: clamp(1.8rem, 3vw, 2.5rem); margin-bottom: 14px; }
+  .cta p { opacity: .88; max-width: 500px; margin: 0 auto 34px; font-size: 1.05rem; line-height: 1.7; }
+  .cta-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+  /* CONTACT STRIP */
+  .contact-strip {
+    background: #2a1a34;
+    color: var(--white);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 36px;
+    padding: 36px 5%;
+    text-align: center;
+  }
+  .cs .cs-lbl { font-size: .72rem; text-transform: uppercase; letter-spacing: 1.2px; color: var(--sage-light); font-weight: 700; margin-bottom: 5px; }
+  .cs .cs-val { font-size: .92rem; }
+  .cs a { color: var(--white); text-decoration: none; }
+  .cs a:hover { color: var(--sage-light); }
+
+  footer { background: #1a0d22; color: rgba(255,255,255,.45); text-align: center; padding: 22px 5%; font-size: .8rem; }
+
+  .preview-banner { background: #1a1a1a; color: #f0c040; text-align: center; padding: 10px; font-size: .8rem; font-weight: 600; letter-spacing: .5px; }
+
+  @media(max-width: 700px) {
+    .about-inner { grid-template-columns: 1fr; }
+    nav { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="preview-banner">SITE PREVIEW — Proposed redesign for Linden Hills Farmers' Market</div>
+
+<header>
+  <div class="logo">Linden Hills Farmers' Market<sub>Settergrens | 2813 W 43rd St, Minneapolis</sub></div>
+  <nav>
+    <a href="#find">What's Here</a>
+    <a href="#schedule">Schedule</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="award-pill">🥇 Minnesota's Best Farmers Market 2023</div>
+  <h1>Sundays at<br><em>Linden Hills</em></h1>
+  <p>Join us every Sunday from May through October at Settergrens in Linden Hills. Support 45+ local growers, makers, and musicians — rain or shine.</p>
+  <div class="hero-btns">
+    <a href="#schedule" class="btn btn-gold">View Schedule</a>
+    <a href="#find" class="btn btn-outline">What You'll Find</a>
+  </div>
+</div>
+
+<div class="hours-banner">
+  Every Sunday 10:00 AM – 1:00 PM &nbsp;|&nbsp; May 3 – Oct 25, 2026 &nbsp;|&nbsp; Rain or Shine
+</div>
+
+<section id="about" class="about">
+  <span class="section-tag">About Our Market</span>
+  <h2>A Vibrant Community Market<br>in the Heart of Linden Hills</h2>
+  <div class="about-inner">
+    <div class="about-text">
+      <p>We're doing something different from most markets. The Linden Hills Farmers' Market is a weekly community gathering that connects you with 45+ local growers, makers, and musicians right in your neighborhood.</p>
+      <p>You'll find a wide variety of artisanal food and crafts, hot food stalls, fresh produce, and live music — with a vendor lineup that changes every week to keep things fresh.</p>
+      <p>Voted <strong>Minnesota's Best Farmers Market Gold</strong> in 2023 and <strong>Bronze</strong> in 2024 by Star Tribune readers.</p>
+      <a href="mailto:info@lindenhillsfarmersmarket.org" class="btn btn-sage" style="margin-top:10px;">Email the Market</a>
+    </div>
+    <div class="about-right">
+      <div class="award-block">
+        <h3>Award-Winning Market</h3>
+        <div class="award-item">
+          <div class="medal">🥇</div>
+          <div class="award-text">
+            <strong>Gold — Minnesota's Best Farmers Market</strong>
+            <span>Star Tribune Readers' Choice 2023</span>
+          </div>
+        </div>
+        <div class="award-item">
+          <div class="medal">🥉</div>
+          <div class="award-text">
+            <strong>Bronze — Minnesota's Best Farmers Market</strong>
+            <span>Star Tribune Readers' Choice 2024</span>
+          </div>
+        </div>
+      </div>
+      <div class="rating-card">
+        <div class="big">4.4★</div>
+        <span class="lbl">Google Rating</span>
+        <div class="reviews">121 customer reviews</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="find" class="find">
+  <span class="section-tag">What You'll Find</span>
+  <h2>Something New Every Sunday</h2>
+  <p>Our vendor lineup changes each week, so there's always something to discover. With 45+ local vendors rotating through the season, every visit feels fresh.</p>
+  <div class="find-grid">
+    <div class="find-card">
+      <div class="icon">🥬</div>
+      <h3>Local Growers</h3>
+      <p>Fresh, seasonal vegetables, fruits, and herbs from farms in and around the Twin Cities.</p>
+    </div>
+    <div class="find-card">
+      <div class="icon">🧁</div>
+      <h3>Artisan Food</h3>
+      <p>Baked goods, specialty foods, jams, honey, and handcrafted edibles from local makers.</p>
+    </div>
+    <div class="find-card">
+      <div class="icon">🍲</div>
+      <h3>Hot Food Stalls</h3>
+      <p>Ready-to-eat food from local vendors — perfect for a Sunday brunch at the market.</p>
+    </div>
+    <div class="find-card">
+      <div class="icon">🎨</div>
+      <h3>Crafts &amp; Makers</h3>
+      <p>Handmade goods, art, jewelry, and unique items from talented local artisans.</p>
+    </div>
+    <div class="find-card">
+      <div class="icon">🎵</div>
+      <h3>Live Music</h3>
+      <p>Local musicians perform every Sunday, making the market a true community celebration.</p>
+    </div>
+    <div class="find-card">
+      <div class="icon">🤝</div>
+      <h3>Community</h3>
+      <p>A chance to connect with 45+ vendors and neighbors who share a love for local.</p>
+    </div>
+  </div>
+</section>
+
+<section id="schedule" class="schedule">
+  <span class="section-tag">Market Schedule</span>
+  <h2>2026 Season</h2>
+  <div class="sched-card">
+    <div class="sched-item">
+      <h3>Market Day</h3>
+      <p>Every Sunday<br>10:00 AM – 1:00 PM</p>
+      <p class="rain">Rain or shine!</p>
+    </div>
+    <div class="sched-item">
+      <h3>Season Opens</h3>
+      <p>May 3, 2026</p>
+    </div>
+    <div class="sched-item">
+      <h3>Season Closes</h3>
+      <p>October 25, 2026</p>
+    </div>
+    <div class="sched-item">
+      <h3>Location</h3>
+      <p>Settergrens of Linden Hills<br>2813 W 43rd St<br>Minneapolis, MN 55410</p>
+    </div>
+  </div>
+</section>
+
+<div class="cta">
+  <h2>Join Us This Sunday</h2>
+  <p>Every Sunday from May through October at Settergrens in Linden Hills. Support 45+ local vendors, enjoy live music, and invest in your community.</p>
+  <div class="cta-row">
+    <a href="mailto:info@lindenhillsfarmersmarket.org" class="btn btn-gold">Email the Market</a>
+    <a href="#schedule" class="btn btn-outline">View Schedule</a>
+  </div>
+</div>
+
+<div id="contact" class="contact-strip">
+  <div class="cs">
+    <div class="cs-lbl">Email</div>
+    <div class="cs-val"><a href="mailto:info@lindenhillsfarmersmarket.org">info@lindenhillsfarmersmarket.org</a></div>
+  </div>
+  <div class="cs">
+    <div class="cs-lbl">Location</div>
+    <div class="cs-val">Settergrens of Linden Hills<br>2813 W 43rd St, Minneapolis, MN 55410</div>
+  </div>
+  <div class="cs">
+    <div class="cs-lbl">Schedule</div>
+    <div class="cs-val">Sundays 10am–1pm<br>May 3 – Oct 25, 2026</div>
+  </div>
+  <div class="cs">
+    <div class="cs-lbl">Vendors</div>
+    <div class="cs-val">45+ Local Vendors<br>Lineup changes weekly</div>
+  </div>
+</div>
+
+<footer>
+  <p>&copy; 2026 Linden Hills Farmers' Market &mdash; 2813 W 43rd St, Minneapolis, MN 55410 &mdash; <a href="mailto:info@lindenhillsfarmersmarket.org" style="color:#8fba7a;">info@lindenhillsfarmersmarket.org</a></p>
+</footer>
+
+</body>
+</html>
